@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Autumn on Earth — Michael Heina</title>
+<meta name="description" content="A real-time cinematic sci-fi trailer built in three.js by an AI agent with the Cinematic Skill for Agents. Made by Michael Heina with Claude.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Last Autumn on Earth — Cinematic Skill for Agents">
+<meta property="og:description" content="A real-time cinematic trailer in three.js, built by an AI agent with an open skill. Watch it live in the browser.">
+<meta property="og:url" content="https://www.michaelheina.com/lab/last-autumn-on-earth/">
+<meta property="og:image" content="https://www.michaelheina.com/lab/last-autumn-on-earth/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.michaelheina.com/lab/last-autumn-on-earth/og.jpg">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  /* 16:9 stage; the 21:9 picture sits in the middle, the rest is letterbox */
+  #stage { position: relative; background: #000; display: flex; align-items: center; justify-content: center; cursor: default; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #frame { position: relative; background: #000; overflow: hidden; container-type: size; }
+  #endcard { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; color: #ece3d2; text-align: center; font-family: "Futura", "Avenir Next", "Avenir", "Helvetica Neue", "Segoe UI", system-ui, sans-serif; visibility: hidden; }
+  #endcard .t { font-size: 3.1cqw; font-weight: 300; letter-spacing: .42em; padding-left: .42em; line-height: 1; }
+  #endcard .sub { margin-top: 2.6cqh; font-size: 1.02cqw; font-weight: 400; letter-spacing: .62em; padding-left: .62em; color: #d8cdb8; }
+  #endcard .rule { width: 7cqw; height: 1px; background: rgba(236, 227, 210, .45); margin: 5cqh 0 4.2cqh; }
+  #endcard .by { font-size: .92cqw; font-weight: 400; letter-spacing: .5em; padding-left: .5em; color: #c9bfae; }
+  #endcard .tech { margin-top: 2.4cqh; font-size: .68cqw; line-height: 1.9; letter-spacing: .34em; padding-left: .34em; color: #9a9080; }
+  #endcard .site { margin-top: 2.8cqh; font-size: .98cqw; letter-spacing: .32em; padding-left: .32em; color: #e8b84a; text-decoration: none; pointer-events: auto; }
+  #endcard .site:hover { color: #ffd36e; }
+  #endcard .site2 { margin-top: 1.2cqh; }
+  #view { display: block; width: 100%; height: 100%; }
+  #start { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1em; background: rgba(8, 7, 6, .42); }
+  #start[hidden] { display: none; }
+  #start button { font: inherit; cursor: pointer; border: 0; background: none; color: #efe6d6; letter-spacing: .14em; text-transform: uppercase; }
+  #bStart { display: flex; align-items: center; gap: .9em; padding: .95em 1.7em .95em 1.4em; border: 1px solid rgba(239, 230, 214, .55) !important; border-radius: 3em; font-size: 1.15em !important; backdrop-filter: blur(6px); background: rgba(20, 17, 14, .35) !important; transition: background .25s, border-color .25s; }
+  #bStart:hover, #bStart:focus-visible { background: rgba(239, 230, 214, .16) !important; border-color: #efe6d6 !important; outline: none; }
+  .tri { width: 0; height: 0; border-left: .8em solid #efe6d6; border-top: .5em solid transparent; border-bottom: .5em solid transparent; }
+  #bStart:disabled { opacity: .7; cursor: progress; }
+  #bSilent { font-size: .82em !important; opacity: .62; padding: .4em .8em; }
+  #bSilent:hover, #bSilent:focus-visible { opacity: 1; outline: none; }
+  #bar { position: absolute; left: 0; right: 0; bottom: 0; height: 11.9%; display: flex; align-items: center; gap: 1.2em; padding: 0 1.6em; box-sizing: border-box; opacity: 0; transition: opacity .5s; font: 1em/1 ui-sans-serif, system-ui, "Segoe UI", sans-serif; }
+  #bar.on, #bar:focus-within { opacity: 1; }
+  #bar button { font: inherit; font-size: .92em; letter-spacing: .1em; text-transform: uppercase; color: #a39a8b; background: none; border: 0; padding: .7em .4em; cursor: pointer; white-space: nowrap; }
+  #bar button:hover, #bar button:focus-visible { color: #f1e9db; outline: none; }
+  #seek { flex: 1; align-self: stretch; display: flex; align-items: center; position: relative; cursor: pointer; touch-action: none; }
+  #track { flex: 1; height: 1px; background: #3a352f; position: relative; transition: height .15s; }
+  #seek:hover #track, #seek.drag #track { height: 3px; }
+  #ticks i { position: absolute; top: -3px; bottom: -3px; width: 1px; background: #6d665b; }
+  #knob { position: absolute; top: 50%; width: .8em; height: .8em; margin: -.4em 0 0 -.4em; border-radius: 50%; background: #f1e9db; opacity: 0; transition: opacity .15s; left: 0; }
+  #seek:hover #knob, #seek.drag #knob { opacity: 1; }
+  #tip { position: absolute; bottom: 72%; transform: translateX(-50%); font-size: .82em; letter-spacing: .08em; color: #f1e9db; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s; }
+  #seek:hover #tip, #seek.drag #tip { opacity: 1; }
+  #prog { position: absolute; inset: 0; background: #a39a8b; transform-origin: left center; transform: scaleX(0); }
+  #stage { font: 12px/1 ui-sans-serif, system-ui, "Segoe UI", sans-serif; }
+  #hint { position: absolute; left: 0; right: 0; top: 0; height: 11.9%; display: flex; align-items: center; justify-content: center; font: .9em/1.3 ui-sans-serif, system-ui, sans-serif; letter-spacing: .06em; color: #a39a8b; opacity: 0; transition: opacity .6s; pointer-events: none; text-align: center; padding: 0 2em; }
+  #hint b { color: #efe6d6; font-weight: 500; }
+  #hint.on { opacity: 1; }
+  #stage.free #frame { cursor: grab; }
+  #stage.free.grabbing #frame { cursor: grabbing; }
+  #note { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; font: 12px/1.4 ui-sans-serif, system-ui, "Segoe UI", sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #cfc6b6; pointer-events: none; }
+  #note::before { content: ""; width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(239, 230, 214, .18); border-top-color: #efe6d6; animation: spin .9s linear infinite; }
+  #note.err::before { display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spin { display: none; width: 1em; height: 1em; border-radius: 50%; border: 2px solid rgba(239, 230, 214, .22); border-top-color: #efe6d6; animation: spin .9s linear infinite; }
+  #bStart.busy .spin { display: block; }
+  #bStart.busy .tri { display: none; }
+  #bStart.busy + #bSilent { visibility: hidden; }
+  /* phone fallback for fullscreen: the stage covers the window; in portrait ask to turn the phone */
+  body.pfs #stage { position: fixed; left: 0; top: 0; z-index: 10; }
+  #rot { display: none; position: fixed; inset: 0; z-index: 11; align-items: center; justify-content: center; flex-direction: column; gap: 14px; background: rgba(0, 0, 0, .78); color: #efe6d6; font: 13px/1.5 ui-sans-serif, system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; text-align: center; }
+  #rot span { font-size: 34px; letter-spacing: 0; animation: tilt 2.2s ease-in-out infinite; }
+  @keyframes tilt { 0%, 30% { transform: rotate(0deg); } 60%, 100% { transform: rotate(-90deg); } }
+  #rot button { margin-top: 6px; font: inherit; font-size: 11px; color: #a39a8b; background: none; border: 1px solid #5a534a; border-radius: 2em; padding: .7em 1.4em; letter-spacing: .18em; text-transform: uppercase; }
+  @media (orientation: portrait) { body.pfs #rot { display: flex; } }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }</script>
+</head>
+<body>
+<div id="stage">
+  <div id="frame"><canvas id="view"></canvas>
+    <div id="endcard"><div class="t">LAST AUTUMN ON EARTH</div><div class="sub">CINEMATIC SKILL FOR AGENTS</div><div class="rule"></div><div class="by">MADE BY MICHAEL HEINA</div><div class="tech">WITH CLAUDE FABLE 5.2 &amp; CLAUDE OPUS 5.5<br>REAL-TIME THREE.JS · MUSIC BY ELEVENLABS · SOUND FROM PIXABAY</div><a class="site" href="https://michaelheina.com" target="_blank" rel="noopener">michaelheina.com</a><a class="site site2" href="https://jemads.ai" target="_blank" rel="noopener">jemads.ai</a></div>
+    <div id="start" hidden><button id="bStart" type="button"><span class="tri"></span><span class="spin"></span><span id="bStartT">Watch the trailer with sound</span></button><button id="bSilent" type="button">without sound</button></div>
+  </div>
+  <div id="note">loading the scene…</div>
+  <div id="rot"><span>📱</span>Turn your phone sideways<button id="bRotX" type="button">Exit fullscreen</button></div>
+  <div id="hint"><b>W A S D</b> or arrows — fly · <b>drag</b> — look around · <b>Q / E</b> — down / up · <b>Shift</b> — faster · <b>wheel</b> — forward / back</div>
+  <div id="bar"><button id="bPlay" type="button" title="Pause (Space)">❚❚</button><button id="bSound" type="button" title="Sound (M)">Sound: off</button><div id="seek" title="Seek (← →)"><div id="track"><div id="prog"></div><div id="ticks"></div><div id="knob"></div></div><div id="tip"></div></div><button id="bMode" type="button" title="Camera (C)">Free camera</button><button id="bFull" type="button" title="Fullscreen (F)">⛶</button></div>
+</div>
+<script>setTimeout(function () { if (!window.__booted) { var n = document.getElementById("note"); if (n) { n.className = "err"; } if (n) n.textContent = "three.js did not load from the CDN — check your connection and reload the page"; } }, 15000);</script>
+<script type="module">
+/*__APP__*/
+</script>
+</body>
+</html>
