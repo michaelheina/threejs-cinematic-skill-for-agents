@@ -130,7 +130,8 @@ export function buildBirds(scene, env, t0) {
   };
   // centre of a flock (the trailer has a shot that follows one)
   const centre = (k, out) => { const f = flocks[k]; let x = 0, y = 0, z = 0; for (let i = 0; i < f.n; i++) { x += f.p[i * 3]; y += f.p[i * 3 + 1]; z += f.p[i * 3 + 2]; } out[0] = x / f.n; out[1] = y / f.n; out[2] = z / f.n; return out; };
-  return { update, centre };
+  const goal = (k, t, out) => { const g = flocks[k].cfg.path(t); out[0] = g[0]; out[1] = g[1]; out[2] = g[2]; return out; };
+  return { update, centre, goal };
 }
 
 // ---- a few leaves drifting down from the big tree ---------------------------------------------

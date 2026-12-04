@@ -214,14 +214,25 @@ async function boot() {
     const view = s.sky ? skyView(s.sky[0] * D2R, s.sky[1] * D2R, s.sky[2] * D2R) : skyViewFor(poses, ASPECT);
     return { view, pos: new THREE.Vector3(mid.pos[0], mid.pos[1], mid.pos[2]) };
   });
+  // a shot whose camera follows the flock (dynSky) gets its sky window from where the flock will be at the shot's middle:
+  // the flock's goal path at the predicted world time (the world clock runs slower in the speed ramp)
+  const skyFor = (k) => {
+    const s = SHOTS[k]; if (!s.dynSky || !world.flockGoal) return shotSky[k];
+    const Tm = s.t0 + s.dur / 2, inShot = T >= s.t0 && T < s.t0 + s.dur; let x = T, w = time; const end = inShot ? Math.max(Tm, T) : Tm < x ? Tm + LENGTH : Tm;
+    while (x < end) { const h = Math.min(0.05, end - x); w += worldRate(x % LENGTH) * h; x += h; }
+    const g = world.flockGoal(0, w, [0, 0, 0]);
+    const poses = shotPoses(s, { ...ctx, flock: (kk, out) => { out[0] = g[0]; out[1] = g[1]; out[2] = g[2]; return out; } }), mid = poses[2];
+    const view = skyViewFor(poses, ASPECT); view.y += 16 * D2R;   // margin: the flock centre lags its goal
+    return { view, pos: new THREE.Vector3(mid.pos[0], mid.pos[1], mid.pos[2]) };
+  };
   let mode = Q.has('free') ? 'free' : 'trailer';
   let T = qf('tt', 0) % LENGTH, cur = -1, prepared = -1, paused = false, freeNext = 0;
   const music = new Music();
   function enterShot(i, time) {
     const s = SHOTS[i], j = (i + 1) % SHOTS.length, left = s.t0 + s.dur - T;
     post.reset();
-    if (prepared === i && sky.busy) sky.promote(0); else { stormFor(i); sky.setCurrent(shotSky[i].view, shotSky[i].pos, time + left / 2); }
-    stormFor(j); sky.prepare(shotSky[j].view, shotSky[j].pos, time + left + SHOTS[j].dur / 2); prepared = j;
+    if (prepared === i && sky.busy) sky.promote(0); else { stormFor(i); { const q = skyFor(i); sky.setCurrent(q.view, q.pos, time + left / 2); } }
+    stormFor(j); { const q = skyFor(j); sky.prepare(q.view, q.pos, time + left + SHOTS[j].dur / 2); } prepared = j;
     if (wantScale !== scale) { scale = wantScale; applySize(); }
     cur = i;
   }
@@ -247,8 +258,8 @@ async function boot() {
     if (TEST) sky.setCurrent(flySky(), flyPos(), time); else { await sky.setCurrentAsync(flySky(), flyPos(), time); freeNext = time + 5; }
   } else if (!TEST) {
     const i = shotIndexAt(T), s = SHOTS[i], j = (i + 1) % SHOTS.length, left = s.t0 + s.dur - T;
-    stormFor(i); await sky.setCurrentAsync(shotSky[i].view, shotSky[i].pos, time + left / 2);
-    stormFor(j); sky.prepare(shotSky[j].view, shotSky[j].pos, time + left + SHOTS[j].dur / 2); prepared = j; cur = i;
+    stormFor(i); { const q = skyFor(i); await sky.setCurrentAsync(q.view, q.pos, time + left / 2); }
+    stormFor(j); { const q = skyFor(j); sky.prepare(q.view, q.pos, time + left + SHOTS[j].dur / 2); } prepared = j; cur = i;
   }
   let startWanted = false;   // the loader stays up until the first frames are really on screen (shader compiles can take seconds on phones)
 

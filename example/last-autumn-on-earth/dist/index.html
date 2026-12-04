@@ -382,7 +382,7 @@ function makeFlocks(rng, env, t0) {
       maxAcc: 11,
       t0,
       path: (t) => {
-        const a = 0.17 * t;
+        const a = 0.17 * t + 2.92;
         return [T.x + (62 + 12 * Math.sin(0.11 * t + 1)) * Math.sin(a), T.y + 30 + 12 * Math.sin(0.21 * t), T.z + (54 + 10 * Math.sin(0.13 * t)) * Math.cos(a)];
       }
     },
@@ -804,7 +804,14 @@ function buildBirds(scene, env, t0) {
     out[2] = z / f.n;
     return out;
   };
-  return { update, centre };
+  const goal = (k, t, out) => {
+    const g2 = flocks[k].cfg.path(t);
+    out[0] = g2[0];
+    out[1] = g2[1];
+    out[2] = g2[2];
+    return out;
+  };
+  return { update, centre, goal };
 }
 function buildFallingLeaves(scene, ground) {
   const c = document.createElement("canvas");
@@ -3461,10 +3468,10 @@ function buildGlobe() {
 // src/flora.js
 import * as THREE9 from "three";
 
-// node_modules/@dgreenheck/ez-tree/src/lib/tree.js
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/tree.js
 import * as THREE8 from "three";
 
-// node_modules/@dgreenheck/ez-tree/src/lib/rng.js
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/rng.js
 var RNG = class {
   m_w = 123456789;
   m_z = 987654321;
@@ -3485,7 +3492,7 @@ var RNG = class {
   }
 };
 
-// node_modules/@dgreenheck/ez-tree/src/lib/branch.js
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/branch.js
 import * as THREE6 from "three";
 var Branch = class {
   /**
@@ -3506,7 +3513,7 @@ var Branch = class {
   }
 };
 
-// node_modules/@dgreenheck/ez-tree/src/lib/enums.js
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/enums.js
 var BarkType = {
   Birch: "birch",
   Oak: "oak",
@@ -3528,7 +3535,7 @@ var TreeType = {
   Evergreen: "evergreen"
 };
 
-// node_modules/@dgreenheck/ez-tree/src/lib/options.js
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/options.js
 var TreeOptions = class {
   constructor() {
     this.seed = 0;
@@ -3686,7 +3693,7 @@ var TreeOptions = class {
   }
 };
 
-// node_modules/@dgreenheck/ez-tree/src/lib/presets/ash_small.json
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/presets/ash_small.json
 var ash_small_default = {
   seed: 26867,
   type: "deciduous",
@@ -3784,7 +3791,7 @@ var ash_small_default = {
   }
 };
 
-// node_modules/@dgreenheck/ez-tree/src/lib/presets/ash_medium.json
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/presets/ash_medium.json
 var ash_medium_default = {
   seed: 36330,
   type: "deciduous",
@@ -3882,7 +3889,7 @@ var ash_medium_default = {
   }
 };
 
-// node_modules/@dgreenheck/ez-tree/src/lib/presets/ash_large.json
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/presets/ash_large.json
 var ash_large_default = {
   seed: 29919,
   type: "deciduous",
@@ -3980,7 +3987,7 @@ var ash_large_default = {
   }
 };
 
-// node_modules/@dgreenheck/ez-tree/src/lib/presets/aspen_small.json
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/presets/aspen_small.json
 var aspen_small_default = {
   seed: 36330,
   type: "deciduous",
@@ -4078,7 +4085,7 @@ var aspen_small_default = {
   }
 };
 
-// node_modules/@dgreenheck/ez-tree/src/lib/presets/aspen_medium.json
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/presets/aspen_medium.json
 var aspen_medium_default = {
   seed: 18020,
   type: "deciduous",
@@ -4176,7 +4183,7 @@ var aspen_medium_default = {
   }
 };
 
-// node_modules/@dgreenheck/ez-tree/src/lib/presets/aspen_large.json
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/presets/aspen_large.json
 var aspen_large_default = {
   seed: 30631,
   type: "deciduous",
@@ -4274,7 +4281,7 @@ var aspen_large_default = {
   }
 };
 
-// node_modules/@dgreenheck/ez-tree/src/lib/presets/bush_1.json
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/presets/bush_1.json
 var bush_1_default = {
   seed: 45590,
   type: "deciduous",
@@ -4372,7 +4379,7 @@ var bush_1_default = {
   }
 };
 
-// node_modules/@dgreenheck/ez-tree/src/lib/presets/bush_2.json
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/presets/bush_2.json
 var bush_2_default = {
   seed: 45590,
   type: "deciduous",
@@ -4470,7 +4477,7 @@ var bush_2_default = {
   }
 };
 
-// node_modules/@dgreenheck/ez-tree/src/lib/presets/bush_3.json
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/presets/bush_3.json
 var bush_3_default = {
   seed: 31343,
   type: "evergreen",
@@ -4568,7 +4575,7 @@ var bush_3_default = {
   }
 };
 
-// node_modules/@dgreenheck/ez-tree/src/lib/presets/oak_small.json
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/presets/oak_small.json
 var oak_small_default = {
   seed: 30895,
   type: "deciduous",
@@ -4666,7 +4673,7 @@ var oak_small_default = {
   }
 };
 
-// node_modules/@dgreenheck/ez-tree/src/lib/presets/oak_medium.json
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/presets/oak_medium.json
 var oak_medium_default = {
   seed: 35729,
   type: "deciduous",
@@ -4764,7 +4771,7 @@ var oak_medium_default = {
   }
 };
 
-// node_modules/@dgreenheck/ez-tree/src/lib/presets/oak_large.json
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/presets/oak_large.json
 var oak_large_default = {
   seed: 23399,
   type: "deciduous",
@@ -4862,7 +4869,7 @@ var oak_large_default = {
   }
 };
 
-// node_modules/@dgreenheck/ez-tree/src/lib/presets/pine_small.json
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/presets/pine_small.json
 var pine_small_default = {
   seed: 11744,
   type: "evergreen",
@@ -4960,7 +4967,7 @@ var pine_small_default = {
   }
 };
 
-// node_modules/@dgreenheck/ez-tree/src/lib/presets/pine_medium.json
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/presets/pine_medium.json
 var pine_medium_default = {
   seed: 13977,
   type: "evergreen",
@@ -5058,7 +5065,7 @@ var pine_medium_default = {
   }
 };
 
-// node_modules/@dgreenheck/ez-tree/src/lib/presets/pine_large.json
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/presets/pine_large.json
 var pine_large_default = {
   seed: 44166,
   type: "evergreen",
@@ -5156,7 +5163,7 @@ var pine_large_default = {
   }
 };
 
-// node_modules/@dgreenheck/ez-tree/src/lib/presets/trellis.json
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/presets/trellis.json
 var trellis_default = {
   seed: 41563,
   type: "deciduous",
@@ -5270,7 +5277,7 @@ var trellis_default = {
   }
 };
 
-// node_modules/@dgreenheck/ez-tree/src/lib/presets/index.js
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/presets/index.js
 var TreePreset = {
   "Ash Small": ash_small_default,
   "Ash Medium": ash_medium_default,
@@ -5302,7 +5309,7 @@ function getLeafTexture() {
   return null;
 }
 
-// node_modules/@dgreenheck/ez-tree/src/lib/trellis.js
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/trellis.js
 import * as THREE7 from "three";
 var Trellis = class extends THREE7.Group {
   /**
@@ -5405,7 +5412,7 @@ var Trellis = class extends THREE7.Group {
   }
 };
 
-// node_modules/@dgreenheck/ez-tree/src/lib/tree.js
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/@dgreenheck/ez-tree/src/lib/tree.js
 var Tree = class extends THREE8.Group {
   /**
    * @type {RNG}
@@ -7746,6 +7753,9 @@ async function buildWorld(scene, renderer, Q2, t0) {
     flockCentre(k, out) {
       return birds ? birds.centre(k, out) : out;
     },
+    flockGoal(k, t, out) {
+      return birds ? birds.goal(k, t, out) : out;
+    },
     tower: { x: TOWER.x, y: towerY, z: TOWER.z },
     globe: { x: GLOBE.x, y: heightAt(GLOBE.x, GLOBE.z), z: GLOBE.z }
   };
@@ -8443,17 +8453,20 @@ var SHOTS = [
       return { pos: orbit(c, lerp(20, 140, e), lerp(118, 84, e), lerp(14, 150, e)), look: [30, lerp(60, 250, e), -150] };
     }
   },
-  // 9. the climax settles (40): long lens following the flock round the tower
+  // 9. the climax settles (40): long lens on the flock with the tower behind it. The camera stands outside the flock,
+  // on the line from the tower through the flock centre, so the tower is always behind the birds; the flock is on the
+  // sunlit side of the tower then, so the birds and the tower are both lit by the low sun. The storm has broken.
   {
     name: "flock",
     dur: 4,
-    fov: 11.5,
-    tint: [0.98, 1, 1.03],
-    dof: [30, 170, 8],
-    sky: [-24, 70, 44],
+    fov: 13,
+    tint: [1, 1, 1],
+    storm: false,
+    dynSky: true,
     cam: (u, c) => {
-      const f = c.flock(0, tmp);
-      return { pos: [lerp(-32, -28, u), c.groundY + 5, -20], look: [f[0], f[1] + 2, f[2]] };
+      const f = c.flock(0, tmp), dx = f[0] - c.tower.x, dz = f[2] - c.tower.z, l = Math.hypot(dx, dz) || 1, a = lerp(0.3, 0.46, u), D = 85;
+      const nx = (dx * Math.cos(a) - dz * Math.sin(a)) / l, nz = (dx * Math.sin(a) + dz * Math.cos(a)) / l, x = f[0] + nx * D, z = f[2] + nz * D;
+      return { pos: [x, Math.max(f[1] - 14, c.heightAt(x, z) + 6), z], look: [f[0], f[1] + 3, f[2]], dof: [30, D, 7] };
     }
   },
   // 10. re-hit (44): rising arc on the right, up over the trees
@@ -8553,7 +8566,7 @@ function shotPoses(s, ctx) {
 init_core();
 import * as THREE16 from "three";
 
-// node_modules/webm-muxer/build/webm-muxer.mjs
+// ../../../repo/threejs-cinematic-skill-for-agents/example/last-autumn-on-earth/node_modules/webm-muxer/build/webm-muxer.mjs
 var __accessCheck = (obj, member, msg) => {
   if (!member.has(obj))
     throw TypeError("Cannot " + msg);
@@ -10643,6 +10656,28 @@ async function boot() {
     const view = s.sky ? skyView(s.sky[0] * D2R, s.sky[1] * D2R, s.sky[2] * D2R) : skyViewFor(poses, ASPECT);
     return { view, pos: new THREE17.Vector3(mid.pos[0], mid.pos[1], mid.pos[2]) };
   });
+  const skyFor = (k) => {
+    const s = SHOTS[k];
+    if (!s.dynSky || !world.flockGoal) return shotSky[k];
+    const Tm = s.t0 + s.dur / 2, inShot = T >= s.t0 && T < s.t0 + s.dur;
+    let x = T, w = time;
+    const end = inShot ? Math.max(Tm, T) : Tm < x ? Tm + LENGTH : Tm;
+    while (x < end) {
+      const h = Math.min(0.05, end - x);
+      w += worldRate(x % LENGTH) * h;
+      x += h;
+    }
+    const g = world.flockGoal(0, w, [0, 0, 0]);
+    const poses = shotPoses(s, { ...ctx, flock: (kk, out) => {
+      out[0] = g[0];
+      out[1] = g[1];
+      out[2] = g[2];
+      return out;
+    } }), mid = poses[2];
+    const view = skyViewFor(poses, ASPECT);
+    view.y += 16 * D2R;
+    return { view, pos: new THREE17.Vector3(mid.pos[0], mid.pos[1], mid.pos[2]) };
+  };
   let mode = Q.has("free") ? "free" : "trailer";
   let T = qf("tt", 0) % LENGTH, cur = -1, prepared = -1, paused = false, freeNext = 0;
   const music = new Music();
@@ -10652,10 +10687,16 @@ async function boot() {
     if (prepared === i && sky.busy) sky.promote(0);
     else {
       stormFor(i);
-      sky.setCurrent(shotSky[i].view, shotSky[i].pos, time2 + left / 2);
+      {
+        const q = skyFor(i);
+        sky.setCurrent(q.view, q.pos, time2 + left / 2);
+      }
     }
     stormFor(j);
-    sky.prepare(shotSky[j].view, shotSky[j].pos, time2 + left + SHOTS[j].dur / 2);
+    {
+      const q = skyFor(j);
+      sky.prepare(q.view, q.pos, time2 + left + SHOTS[j].dur / 2);
+    }
     prepared = j;
     if (wantScale !== scale) {
       scale = wantScale;
@@ -10696,9 +10737,15 @@ async function boot() {
   } else if (!TEST) {
     const i = shotIndexAt(T), s = SHOTS[i], j = (i + 1) % SHOTS.length, left = s.t0 + s.dur - T;
     stormFor(i);
-    await sky.setCurrentAsync(shotSky[i].view, shotSky[i].pos, time + left / 2);
+    {
+      const q = skyFor(i);
+      await sky.setCurrentAsync(q.view, q.pos, time + left / 2);
+    }
     stormFor(j);
-    sky.prepare(shotSky[j].view, shotSky[j].pos, time + left + SHOTS[j].dur / 2);
+    {
+      const q = skyFor(j);
+      sky.prepare(q.view, q.pos, time + left + SHOTS[j].dur / 2);
+    }
     prepared = j;
     cur = i;
   }

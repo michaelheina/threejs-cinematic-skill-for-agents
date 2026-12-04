@@ -71,6 +71,9 @@ will be published, the hardware it must run on (phone? laptop?).
 7. **Artifacts only appear in motion** (motion blur ghosts, flicker, shimmer): verify with stepped frame sequences at a
    real `dt`, never only with stills.
 8. Reply in the user's language; code comments and on-screen UI in English unless asked otherwise.
+9. **Check the build you ship is the build you approved**: build-time substitutions (look variant, version tag) must be
+   verified in `dist/` before a render or a publish — a wrong key silently falls back to another look.
+10. **Show the final video to the user before publishing it anywhere.**
 
 ---
 
@@ -152,6 +155,10 @@ Every shot: `{ name, dur, fov, dof:[K, focus, maxPx], mb?, punch?, tint?, vol?, 
 - Close foliage in front of the lens: **defocus it hard** (`dof [120, 140, 24]`) — sharp near leaves read as polygons.
 - Dolly-zoom finale: pull back while the lens tightens; the hero holds size while the world swells.
 - Telephoto at hills 1–3 km shows mesh facets: frame far ranges at 6–10 km through haze, or go wider.
+- A shot that follows a moving subject (a flock, a vehicle): put the camera on the line from the landmark through the
+  subject, so the landmark is always behind it whatever the simulation did; time the subject's path so it passes the
+  sunlit side then (lit birds against a dark sky read; birds against a grey storm vanish). Predict the subject's position
+  at the shot's world time for the sky window, with a margin — the boot-time pose gives a seam.
 
 ## 6. Trailer, music, sound, UI, delivery
 

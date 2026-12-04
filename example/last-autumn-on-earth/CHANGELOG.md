@@ -21,4 +21,7 @@ Each round was a separate version reviewed side by side with the previous one.
   on metal silhouettes.
 - **v3.11** — no lighting jump in the crane-up shot (the shadow map follows the bike only while the camera is with it).
 - **v3.12** — a second, altocumulus cloud deck; cloud shadows follow the merged cloud masses.
-- **v3.13** — final: "Cinematic Skill for Agents" on the end card, meta and Open Graph tags.
+- **v3.13** — "Cinematic Skill for Agents" on the end card, meta and Open Graph tags.
+- **v3.14** — final: the flock shot rebuilt. The long-lens camera stands on the line from the tower through the flock
+  centre, so the tower is always behind the birds; the flock passes the sunlit side of the tower then, so birds and tower
+  are lit by the low sun. The shot's sky window is predicted from the flock's goal path at the shot's world time.

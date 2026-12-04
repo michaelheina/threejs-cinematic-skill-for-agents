@@ -31,3 +31,7 @@ Every entry happened on a real build. Check this list before shipping.
 | Shadow of the vehicle "missing" | low sun ahead of the camera throws it behind, out of frame | move the sun or the camera for that shot |
 | Raw HEVC concat plays with frames jumping back | Annex-B concat loses B-frame timestamps | encode each chunk to MP4, concat demuxer `-c copy` |
 | Screenshot times out in headless tests | some frames take >30 s in SwiftShader | longer screenshot timeout; split the list |
+| A rebuilt version renders without grain and storm | the look-variant key was substituted wrongly at build time; unknown keys fall back silently | grep the variant string in `dist/` before rendering or publishing |
+| A subject-following shot shows a vertical seam in the sky | sky window built from boot-time poses; the subject is elsewhere at shot time | predict the subject at the shot's world time; widen the window ~15° |
+| The same shot looks different every loop | flock state depends on the world-clock history | derive the camera from the subject and the landmark, not from fixed coordinates |
+| Offline render crawls at 4–6 s/frame when nobody watches | Chrome throttles a window that is not in front | keep the tab in front; an agent polling the page with long-running scripts keeps it at full speed (~0.3 s/frame on M2 Max) |

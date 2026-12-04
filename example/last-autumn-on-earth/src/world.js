@@ -62,6 +62,7 @@ export async function buildWorld(scene, renderer, Q, t0) {
     },
     bike(T, visible) { return hover ? hover(T, visible) : null; },
     flockCentre(k, out) { return birds ? birds.centre(k, out) : out; },
+    flockGoal(k, t, out) { return birds ? birds.goal(k, t, out) : out; },
     tower: { x: TOWER.x, y: towerY, z: TOWER.z }, globe: { x: GLOBE.x, y: heightAt(GLOBE.x, GLOBE.z), z: GLOBE.z },
   };
 }

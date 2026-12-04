@@ -16,3 +16,9 @@ A real-time page can render a clean 4K master frame by frame on a good GPU (done
   plays with frames jumping back.
 - Deliverables: H.265 10-bit master (~60 Mbps) + H.264 for social (AAC 320k after `alimiter=limit=0.891`).
 - Write outputs to the user's chosen drive; ask before using the system disk.
+- **One folder click per session**: after the user picks the folder once, store the `FileSystemDirectoryHandle` in
+  IndexedDB (it is structured-cloneable); a later page on the same origin reads it back and `queryPermission` usually
+  still says `granted`, so the next render needs no click. Write each render into its own subfolder.
+- **Throttling**: Chrome slows a render tab that is not in front (6 s instead of 0.3 s per frame). Keep it in front.
+- **Agent shells may not keep background jobs**: encode in chunks that finish within one command (2 s chunks, `.done`
+  markers), and write chunks to the output drive, not the agent's small scratch disk.

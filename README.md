@@ -12,6 +12,9 @@ clouds and god rays, weathered hero materials, camera language, shots cut to mus
 ▶ **Live demo:** [michaelheina.com/lab/last-autumn-on-earth](https://www.michaelheina.com/lab/last-autumn-on-earth/) —
 a 64-second trailer rendered live in your browser (use a laptop or desktop with a decent GPU; works on phones too).
 
+🎬 **Watch the trailer:** [1080p MP4, 71 s with the end card](https://www.michaelheina.com/lab/last-autumn-on-earth/last-autumn-on-earth-1080p.mp4) —
+the same page rendered offline frame by frame in 4K (8 sub-frames per frame, true motion blur) and encoded with ffmpeg.
+
 ---
 
 ## What's inside
@@ -97,6 +100,10 @@ run on.
 | **Grade.** A global warm print turned everything sepia; warmth now lives only in the light, shadows go cool. | **God rays.** The storm breaks on the music climax; rays need bright sky next to the sun. |
 | ![Clouds](docs/images/clouds-before-after.jpg) | ![Metal](docs/images/metal-glare-fix.jpg) |
 | **Clouds.** Merged masses and multiple scattering instead of separate clippings. | **Metal.** A soft-knee glint cap and grazing-angle damping: sheen without glare. |
+
+![Flock shot](docs/images/flock-before-after.jpg)
+**Flock.** A long lens on the line from the tower through the flock: the tower is always behind the birds, and the low
+sun lights both.
 
 ![Motion blur fix](docs/images/motion-blur-fix.jpg)
 **Motion blur.** Visible only in motion: the background gathered foreground pixels — a ghost edge and a red band leaking

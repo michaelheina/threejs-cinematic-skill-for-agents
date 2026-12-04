@@ -53,9 +53,15 @@ export const SHOTS = [
   // 8. CLIMAX (34): spiral up round the tower to the nose, fastest at the start so it rides the burst
   { name: 'spiral', dur: 6, fov: 36, dof: [30, 120, 11], storm: false, oldClouds: true, shaft: [1.6, 2.8], shth: 0.8, vol: 1.3,   // v3.8: the climax breaks the storm - white sunlit cumulus, god rays
     cam: (u, c) => { const e = u * (1.45 - 0.45 * u); return { pos: orbit(c, lerp(20, 140, e), lerp(118, 84, e), lerp(14, 150, e)), look: [30, lerp(60, 250, e), -150] }; } },
-  // 9. the climax settles (40): long lens following the flock round the tower
-  { name: 'flock', dur: 4, fov: 11.5, tint: [0.98, 1.0, 1.03], dof: [30, 170, 8], sky: [-24, 70, 44],
-    cam: (u, c) => { const f = c.flock(0, tmp); return { pos: [lerp(-32, -28, u), c.groundY + 5, -20], look: [f[0], f[1] + 2, f[2]] }; } },
+  // 9. the climax settles (40): long lens on the flock with the tower behind it. The camera stands outside the flock,
+  // on the line from the tower through the flock centre, so the tower is always behind the birds; the flock is on the
+  // sunlit side of the tower then, so the birds and the tower are both lit by the low sun. The storm has broken.
+  { name: 'flock', dur: 4, fov: 13, tint: [1.0, 1.0, 1.0], storm: false, dynSky: true,
+    cam: (u, c) => {
+      const f = c.flock(0, tmp), dx = f[0] - c.tower.x, dz = f[2] - c.tower.z, l = Math.hypot(dx, dz) || 1, a = lerp(0.30, 0.46, u), D = 85;
+      const nx = (dx * Math.cos(a) - dz * Math.sin(a)) / l, nz = (dx * Math.sin(a) + dz * Math.cos(a)) / l, x = f[0] + nx * D, z = f[2] + nz * D;
+      return { pos: [x, Math.max(f[1] - 14, c.heightAt(x, z) + 6), z], look: [f[0], f[1] + 3, f[2]], dof: [30, D, 7] };
+    } },
   // 10. re-hit (44): rising arc on the right, up over the trees
   { name: 'orbit-right', dur: 8, fov: 37, dof: [30, 150, 11],
     cam: (u, c) => ({ pos: orbit(c, lerp(18, 45, u), lerp(152, 140, u), lerp(6, 31, ease(u))), look: [30, lerp(34, 48, u), -150] }) },

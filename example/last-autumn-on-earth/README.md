@@ -53,7 +53,7 @@ pb-gust, pb-hawk, pb-leaves, pb-swish, pb-thunder1…4, pb-whoosh-low` (`.mp3`).
 | 6 | 24–28 | track | through autumn trees, heavy foreground defocus |
 | 7 | 28–34 | globe | sideways past the globe |
 | 8 | 34–40 | spiral | the climax: storm breaks, god rays ramp up |
-| 9 | 40–44 | flock | long lens with the birds |
+| 9 | 40–44 | flock | long lens on the flock, the sunlit tower behind it; the world slows to a third |
 | 10 | 44–52 | orbit right | backlit tower |
 | 11 | 52–56 | crane down | |
 | 12 | 56–64 | home | dolly-zoom finale into the end card |

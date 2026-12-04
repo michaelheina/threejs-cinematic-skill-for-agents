@@ -100,7 +100,7 @@ export function makeFlocks(rng, env, t0) {
   const T = env.tower;
   const cfgs = [
     { n: 64, size: 1.6, cruise: 11.5, vmin: 8.5, vmax: 15, flap: 3.7, spread: 22, radius: 28, near: 21, sep: 8.2, wCoh: 0.10, wAli: 0.95, wSep: 9, wGoal: 5.0, wander: 2.6, maxAcc: 11, t0,
-      path: (t) => { const a = 0.17 * t; return [T.x + (62 + 12 * Math.sin(0.11 * t + 1)) * Math.sin(a), T.y + 30 + 12 * Math.sin(0.21 * t), T.z + (54 + 10 * Math.sin(0.13 * t)) * Math.cos(a)]; } },
+      path: (t) => { const a = 0.17 * t + 2.92; return [T.x + (62 + 12 * Math.sin(0.11 * t + 1)) * Math.sin(a), T.y + 30 + 12 * Math.sin(0.21 * t), T.z + (54 + 10 * Math.sin(0.13 * t)) * Math.cos(a)]; } },
     { n: 44, size: 1.55, cruise: 10.5, vmin: 8, vmax: 14, flap: 3.9, spread: 18, radius: 24, near: 20, sep: 7.8, wCoh: 0.10, wAli: 0.95, wSep: 9, wGoal: 4.8, wander: 2.6, maxAcc: 11, t0,
       path: (t) => { const a = -0.15 * t + 2; return [-68 + 48 * Math.sin(a), 23 + 11 * Math.sin(0.19 * t + 3), -118 + 36 * Math.cos(a) + 12 * Math.sin(0.07 * t)]; } },
     { n: 30, size: 1.8, cruise: 11, vmin: 8.5, vmax: 14, flap: 3.4, spread: 22, radius: 28, near: 25, sep: 9.5, wCoh: 0.08, wAli: 0.9, wSep: 8, wGoal: 4.2, wander: 2.4, maxAcc: 9, t0,
