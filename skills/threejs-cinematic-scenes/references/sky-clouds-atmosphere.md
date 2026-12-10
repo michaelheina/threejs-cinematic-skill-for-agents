@@ -76,6 +76,35 @@ Keep a per-shot override that restores the old layout parameters for that shot o
 2–3 flicker pulses inside the cloud mask (`c *= 1 + flash*cloudAlpha*glow*vec3(3.2,3.4,4.0)`), never more than ~3 in a
 row, thunder 2–4 s later.
 
+## A cloud sea below the camera (night, Last Harbor)
+
+When the hero floats *above* the weather, the clouds are a deck under the camera, not a sky. Raymarch a slab
+(Last Harbor: −620…520 m, march ceiling 480 m) at ½ resolution (full in the offline render) against the scene depth, and
+write colour+transmittance and a distance (MRT) so DOF and motion blur treat the deck as a surface.
+
+- **Tops held below the hero.** The density threshold rises with height up to a ceiling `topY` (metres) and the density
+  must keep falling **above** it: `d -= max(p.y - topY, 0.0)*0.03`. If the threshold only rises to `topY` and then
+  freezes, heavy coverage grows clouds up to the slab ceiling and they are cut flat "with a ruler" there. Blend the
+  ceilings with a soft minimum (k ≈ 36 m): 185 m near the hero, 235 m to 4 km, 285 m far — the jets enter the deck just
+  under the nozzles.
+- **Coverage you can rely on**: a floor of 0.6 within ~5 km of the hero (no hole under it in any shot), plus one
+  deliberate gap where a story element shows through (city lights 70 m below the tops).
+- **March to the horizon**: up to 190 steps, step `max(9 m, 1.2–3 % of distance)`, ×2.2 in empty space; past the budget
+  fill only the part of the ray below the bumpy top height with fog — not the whole ray, or the horizon goes milky.
+- **Temporal accumulation**: a new step offset every frame, reprojection through the deck (or jet) distance, clamp to
+  the 3×3 neighbourhood (min/max + 1.25 σ), history weight 0.88 (≤ 0.4 near the flame; 0.5 between sub-frames in the
+  offline render); reset on cuts. Without it the half-res march reads as "pixels" next to a bright flame.
+- **Everything is a function of trailer time**: `uTime = 10 + T` in the trailer. A wall-clock time drifts the wind and
+  the deck looks different on every play, then breaks into squares after a seek.
+- **Light from engine jets inside the deck**: a gathered term plus a weak tail, e.g.
+  `I = 4.2/(1 + d²/55²) + 0.08·e^(−d/140)` in teal-blue `(0.30, 0.56, 1.0)`. A long tail (`0.22·e^(−d/190)`) lights the
+  whole deck evenly and reads as fog, not as a source. Add a lit haze layer under the hero (`7e-4·exp(−((y−250)/95)²)`
+  within ~330 m) and scale it **per shot** (`mist`: 0.35 under the belly, 0.4 at the impact, 1 in the wide shots) — the
+  haze that makes the wide shot washes out a close shot where the camera sits inside it.
+- **A distant blaze on the horizon**: keep the broad warm glow out of frame and add a separate, narrow hot core in the
+  frame: `(1.0, 0.30, 0.065)·(pow(g,24)·0.24 + pow(g,300)·1.3)·e^(−42|y|)`, clouds under it only slightly warmer
+  (`pow(g,160)`). Turning the whole broad glow into the frame paints the sky and the deck brown-yellow.
+
 ## Cloud shadows on the ground
 
 Project each ground point along the sun to the cloud base and sample the **same coverage the visible clouds use**

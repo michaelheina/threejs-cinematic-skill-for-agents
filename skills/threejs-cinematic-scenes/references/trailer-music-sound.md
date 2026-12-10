@@ -7,7 +7,12 @@
   ramping in).
 - Example 64 s cut: wide 8 · chase 4 · crane-up 4 · trunk 4 · fast orbit 4 · track through trees 4 · globe 6 ·
   spiral 6 (climax) · flock 4 · arc 8 · crane down 4 · home 8.
-- Per-shot settings live in the shot table: `dur, fov, dof, mb, punch, tint, vol, shaft, shth, storm, hand`.
+- Per-shot settings live in the shot table: `dur, fov, dof, mb, punch, tint, vol, shaft, shth, storm, hand, mist`.
+- **Generated music does not keep the tempo you asked for.** Find the real hits with librosa (onset strength + beat
+  track) and move the cuts onto them (Last Harbor: 20.15 · 24.23 · 28.27 · 32.26 … ≈ 63 BPM, last note at 48.3 s). Every
+  cut changes the shot size — wide → wide from the same side reads as a jump.
+- **Check the end card's credits against the facts before rendering** (who made the music and sound, which models). A
+  wrong credit is baked into every frame of the film.
 - **End card**: picture fades to black over ~2.8 s through the last hit; the title rises out of black over ~1.8 s,
   then a subtitle line, by-line and links, then tech credits; hold 7+ s; fade out before the loop. A hard cut to the card
   feels too fast. Keep ambience under the credits.
@@ -31,5 +36,8 @@ click; race `ctx.resume()` with a 2.5 s timeout (some phones never settle it).
   Screen them with an audio-analysis model, then trim/filter/normalise with ffmpeg (ebur128, alimiter).
 - Avoid wing flaps that sound like "pages flipping" and short repeated whooshes on every cut; prefer low whooshes as
   pre-laps into cuts and swishes only for real near-passes. Engines must be clearly audible.
+- **A sound that "cuts the ears"**: find it by measurement — RMS and the share of spectrum above 3 kHz per layer in the
+  window the listener names. In Last Harbor it was an engine-surge effect at −7 dB on the climax; −26 dB (20× quieter)
+  dropped the high-frequency share of that window from 0.17 to 0.035 and the music hit came through.
 - Do **not** use `DynamicsCompressorNode` (make-up gain, flattened dynamics); use group levels, a soft limit, peak
   normalisation. Offset simultaneous oscillator starts (phase clicks).

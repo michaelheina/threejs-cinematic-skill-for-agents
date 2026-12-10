@@ -24,6 +24,19 @@ Tools (in `tools/` of the example):
 4. Before publishing: every shot at start/middle/end, the cut frames, the end-card transition, a free-camera look-around
    (floating objects), and a phone emulation (390×844, touch, no element fullscreen, slow network for the loader).
 
+## Matching a reference by measurement
+
+Side by side at the same frame first (where the hero sits, horizon height, where the clouds are), then numbers:
+`tools/measure.py reference.png render.png` prints the mean RGB of the same zones (sky, horizon, clouds left/right, the
+glow under the hero, the jets, the hull, the planet, the whole frame) and their ratios, plus luminance percentiles and
+mean saturation. Change values by the ratios; re-measure after each change. It caught what eyes argued about: a violet
+instead of teal palette, a glow too spread out (lighting the whole deck), a horizon glow that warmed the clouds 3× too
+much, lifted blacks.
+
+To place an object at a spot in the frame through a push-in (a ship by the planet, a gap in the clouds), project it with
+the shot's camera (`Vector3.project`) at the start, middle and end of the shot; far objects (2 km) hold their place far
+better than near ones.
+
 ## When an effect "does nothing"
 
 Paint its mask in false colour (`c = vec3(maskA, maskB, maskC)`) before tuning numbers. Check what a variable really

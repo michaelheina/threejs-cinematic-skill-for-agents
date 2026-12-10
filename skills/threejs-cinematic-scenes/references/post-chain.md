@@ -70,6 +70,24 @@ col  = max(mix(vec3(dot(col, vec3(0.2126,0.7152,0.0722))), col, 1.10), 0.0);
 ```
 Per-shot `tint`: open plain slightly cooler `(0.96, 0.99, 1.05)`, finale warmer `(1.04, 1, 0.93)`.
 
+### Night grade, contrast measured against the reference (Last Harbor)
+
+For a night scene the warm-print grade is wrong: Last Harbor uses teal shadows `×(0.82, 1.05, 1.04)` and neutral-cool
+highlights. Decide contrast **by measurement**, not by eye: luminance percentiles p1/p5/p50/p99 and mean saturation of
+the reference vs. the render (`tools/measure.py`). The render looked "a bit flat"; the numbers said p1 18 vs 7 (lifted
+blacks), p99 190 vs 229, saturation 0.36 vs 0.43. Fix with a black point instead of lift, a stronger S-curve, more colour,
+deeper shadows and opened highlights — and lift the mids back with gamma so the median does not sink:
+```glsl
+col  = max(col - vec3(0.0022), 0.0)*(1.0/(1.0 - 0.0022));   // black point, no lift
+col  = pow(max(col, 0.0), vec3(0.90));                       // mids back up
+col  = mix(col, col*col*(3.0-2.0*col), 0.68);                // S-curve
+col  = max(mix(vec3(dot(col, vec3(0.2126,0.7152,0.0722))), col, 1.30), 0.0);   // +30 % colour
+col *= mix(1.0 - 0.20, 1.0, smoothstep(0.0, 0.42, lg));      // shadows −20 %
+col *= 1.0 + 0.16*smoothstep(0.30, 0.85, lg);                // highlights +16 %
+```
+A first try (black point 0.0045, colour ×1.26, shadows −22 %) sank the median from 42 to 29 — check the median every
+time you deepen the blacks.
+
 ## Film grain
 
 Film model: grains are a share of the **frame**, not of the pixel; densest in the mids, thinner in shadows and

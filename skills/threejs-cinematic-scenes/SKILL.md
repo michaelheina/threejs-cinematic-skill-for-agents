@@ -9,25 +9,26 @@ Use this skill when someone gives you a picture (a frame, a concept painting, a 
 wants it **alive in three.js**: a landscape with a hero structure, a vehicle, life, weather, maybe a short trailer cut to
 music. The target is a frame that reads as **filmed through a cine lens**, not "rendered by a game engine".
 
-Every number in this skill was tuned on a real production — the real-time trailer *Last Autumn on Earth* (64 s, 12 shots,
-three.js r187), built over many review rounds with a director. Start from these values, not from three.js defaults.
-The full source of that scene ships with this skill in the repository
+Every number in this skill was tuned on real productions built over many review rounds with a director: the daylight
+trailer *Last Autumn on Earth* (64 s, 12 shots, three.js r187) and the night trailer *Last Harbor* (56 s, 10 shots: a
+domed station above a cloud sea, matched to its reference by measurement). Start from these values, not from three.js
+defaults. The full source of both ships with this skill in the repository
 (`github.com/michaelheina/threejs-cinematic-skill-for-agents`, folder `example/`) — lift modules from it. Live:
-https://www.michaelheina.com/lab/last-autumn-on-earth/
+https://www.michaelheina.com/lab/last-autumn-on-earth/ · https://www.michaelheina.com/lab/last-harbor/
 
 **Reference files** (read the one you need, when you need it):
 | File | Covers |
 |---|---|
 | `references/post-chain.md` | MSAA, AO, volumetrics, DOF, depth-aware motion blur, bloom, streaks, god rays, film pass, grade, grain |
-| `references/sky-clouds-atmosphere.md` | atmosphere chunk, volumetric clouds, second deck, cirrus, storm, cloud shadows, god-ray checklist |
+| `references/sky-clouds-atmosphere.md` | atmosphere chunk, volumetric clouds, second deck, cirrus, storm, a cloud sea below the camera, light from jets in clouds, horizon blaze, cloud shadows, god-ray checklist |
 | `references/terrain-vegetation.md` | terrain mesh, baked light, strata, snow, ground scrub, trees, leaves |
-| `references/hero-materials.md` | hero structure, weathering, rust, metal without glare |
-| `references/vehicles-life.md` | vehicles, characters, cloth, shadow of a moving hero, flames, dust, birds, dust devil |
+| `references/hero-materials.md` | hero structure, weathering, rust, an art-directed wear patch, station detail, metal without glare, beacons and lamps |
+| `references/vehicles-life.md` | vehicles, characters, cloth, shadow of a moving hero, flames, jets into clouds, distant traffic, dust, birds, dust devil |
 | `references/trailer-music-sound.md` | shot table, end card, music clock, ambience |
 | `references/page-ui-delivery.md` | loader, controls, mobile, publishing, versions |
-| `references/testing.md` | headless tools, A/B, motion checks, debug params |
+| `references/testing.md` | headless tools, A/B, motion checks, matching a reference by measurement, debug params |
 | `references/ai-reference-loop.md` | using image models as art director |
-| `references/offline-render.md` | frame-by-frame 4K render and encode |
+| `references/offline-render.md` | frame-by-frame 4K render and encode, auto-render page, re-rendering only the tail, deliverables |
 | `references/lessons.md` | bug catalogue: symptom → cause → fix |
 
 ---
@@ -193,3 +194,6 @@ sequences with motion blur, `flick.mjs` flicker maps), URL debug params, A/B pro
 | Pixel clamp | 14 (in the atmosphere chunk, before MSAA resolve) |
 | Crown shadow | `mix(0.24, 1, exp(−2·tl))` |
 | Hand-held | ±5 cm, look 0.42 %, roll 0.2° × per-shot hand |
+| Night grade (Last Harbor) | teal shadows `×(0.82,1.05,1.04)`, black point 0.0022, gamma 0.90, S-curve 0.68, colour ×1.30, exposure 1.75 |
+| Cloud sea under the camera | slab −620…520 m, ½ res, ≤190 steps, tops 185/235/285 m (soft-min), coverage ≥ 0.6 near the hero, TAA 0.88 |
+| Jets' light in clouds | `4.2/(1+d²/55²) + 0.08·e^(−d/140)`, colour `(0.30,0.56,1.0)`, haze ×`mist` per shot |

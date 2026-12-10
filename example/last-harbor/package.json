@@ -1,0 +1,21 @@
+{
+  "name": "last-harbor",
+  "version": "15.2.0",
+  "private": true,
+  "description": "A real-time cinematic sci-fi trailer in three.js — a domed station above a night sea of clouds — built with the threejs-cinematic-scenes skill.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:min": "node tools/build.mjs --min"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "webm-muxer": "^5.1.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "playwright": "^1.50.0",
+    "sharp": "^0.34.0"
+  }
+}

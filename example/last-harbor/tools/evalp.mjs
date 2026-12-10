@@ -1,0 +1,13 @@
+import { createRequire } from 'module'; import fs from 'fs'; import path from 'path';
+const require = createRequire(import.meta.url); const { chromium } = require('playwright');
+const root = path.resolve(import.meta.dirname, '..');
+const [expr, extra = ''] = process.argv.slice(2);
+const browser = await chromium.launch({ args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const page = await browser.newPage({ viewport: { width: 640, height: 360 } });
+page.on('pageerror', (e) => console.log('[pageerror]', e.message));
+await page.route('http://app.local/**', (r) => r.fulfill({ contentType: 'text/html', body: fs.readFileSync(path.join(root, 'dist/index.html')) }));
+await page.route('https://cdn.jsdelivr.net/npm/three@0.187.0/build/**', (r) => { const f = r.request().url().split('/build/')[1]; r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(path.join(root, 'node_modules/three/build', f)) }); });
+await page.goto('http://app.local/?step=1&' + extra);
+await page.waitForFunction('window.__shotReady || window.__shotError', null, { timeout: 300000 });
+console.log(JSON.stringify(await page.evaluate(expr)));
+await browser.close();

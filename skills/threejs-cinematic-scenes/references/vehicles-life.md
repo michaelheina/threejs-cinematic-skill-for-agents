@@ -34,6 +34,19 @@ Port of gokayfem/glsl-studies vfx_realistic/09 (MIT; credit in code): one capped
 ray transformed into the mesh's local space, 36 steps; iris, blue-violet shear layer, white Mach diamonds, orange tips,
 throat spill; `uK ≈ 2`. Too bright turns magenta under bloom.
 
+Into a cloud deck (Last Harbor): the same afterburner, scaled 126 m per unit, marched inside the cloud pass so the
+deck and the flame share depth; then a long emissive column into the deck, the jets' light inside the clouds (see
+`sky-clouds-atmosphere.md`) and a burst of "steam" at the impact. Filter the plume's fine detail by the pixel footprint
+or it sparkles. Write squares as `x*x`, never `pow(x, 2.0)`: Metal (every Mac) returns NaN for a negative base, which
+SwiftShader in headless tests does not — black rectangles appear only on the user's machine.
+
+## Distant traffic
+
+A few small craft make a still sky feel inhabited. Each flight is a pure function of trailer time `[t0, t1, from, to,
+size, ease]` (linear, arriving with `1−(1−u)²`, leaving with `u²`), so seeking and the offline render are exact. 40–110 m
+hulls at 1–9 km read as engine glow plus navigation lights: blue nozzle aft, red port, green starboard, a white strobe;
+point size grows a little with distance (`clamp(2600/z, 0.7, 2.2)`) so they do not vanish.
+
 ## Dust
 
 Instanced billboards with spawn position/time/velocity/life in attributes, ages computed in the vertex shader from `T`
